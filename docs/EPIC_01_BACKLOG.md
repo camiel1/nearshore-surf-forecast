@@ -5,7 +5,7 @@ Stabilize the Version 1 app and CLI before adding providers or changing models. 
 ## Suggested implementation order
 
 1. I01-01 captures existing behavior.
-2. I01-02 and I01-03 can proceed independently after I01-01.
+2. I01-02 adds repeatable setup and GitHub Actions CI. It can proceed independently of I01-03 after I01-01.
 3. I01-04 and I01-05 build on the input contract in I01-03.
 4. I01-06 collects the tested preparation and forecast paths into shared code.
 5. I01-07 finishes presentation and verifies the normal workflows.
@@ -16,11 +16,11 @@ Stabilize the Version 1 app and CLI before adding providers or changing models. 
 
 **Acceptance criteria**
 
-- A documented command runs a small offline suite using the bundled sample and deterministic NDBC-text fixtures. Use the standard library runner unless a concrete testing need justifies another dependency.
+- A documented command runs a small offline suite using the bundled sample and deterministic NDBC-text fixtures. The proposed runner is pytest, tracked as a development-only dependency when this issue is implemented. [Testing framework decision](DECISIONS.md#d07-propose-pytest-for-epic-01)
 - Tests cover a standard NDBC header with units and `MM`, a supported short-year fixture without minutes, unit conversion, and the Version 1 baseline on valid sample inputs.
 - The baseline test checks that forecast values are constant across its hourly horizon and that history and forecast rows are distinguishable. Known bugs are documented with reproducing inputs so later fixes can assert the corrected behavior.
 
-### I01-02 — Make the Version 1 setup reproducible
+### I01-02 — Make the Version 1 setup reproducible and add GitHub Actions CI
 
 **Dependencies** · I01-01.
 
@@ -29,6 +29,8 @@ Stabilize the Version 1 app and CLI before adding providers or changing models. 
 - Document the tested Python version and dependency installation procedure. Record compatible dependency versions or bounds, with a rationale for the approach.
 - Both hourly date ranges use a supported frequency alias. The sample generator and the forecast date range are exercised in the supported environment without the uppercase alias warning.
 - The quickstart demonstrates the app with the bundled CSV without regenerating it. A separate command explains how to regenerate it intentionally.
+- GitHub Actions runs the documented offline regression suite on pull requests and on pushes to `main`. A failed test fails the workflow. [GitHub Actions workflow triggers](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows)
+- The test suite uses local fixtures or substituted responses. It runs without external API calls, credentials, or repository secrets.
 
 ### I01-03 — Define and enforce the Version 1 observation input contract
 

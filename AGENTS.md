@@ -3,7 +3,7 @@
 ## Scope and references
 
 - Build toward a scientifically defensible surf forecast for Bolsa Chica State Beach, California. The repository also serves as a learning project in Python, software engineering, data engineering, scientific computing, and machine learning.
-- Use [the roadmap](PROJECT_ROADMAP.md), [architecture](docs/ARCHITECTURE.md), and [decision log](docs/DECISIONS.md) to place work in context. Treat `docs/BLUEPRINT.md` as an experimental reference. Verify its claims against code, source documentation, and data before adopting them.
+- Use [the roadmap](PROJECT_ROADMAP.md), [architecture](docs/ARCHITECTURE.md), and [decision log](docs/DECISIONS.md) to place work in context. The experimental blueprint is an external reference. A local copy, if available, is untracked. Verify its claims before relying on them and obtain explicit authorization for any sanitized copy before publishing it.
 - Preserve the working Version 1 Streamlit app and NDBC command-line entry point during stabilization. Keep changes scoped to the active issue and record intentional behavior changes.
 
 ## Python and architecture

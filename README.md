@@ -14,3 +14,12 @@ python -m venv .venv
 pip install -r requirements.txt
 python scripts/make_sample_data.py
 streamlit run src/app/streamlit_app.py
+```
+
+## Project documentation
+
+- [Project working guidelines](AGENTS.md)
+- [Version 2 roadmap](PROJECT_ROADMAP.md)
+- [Current and proposed architecture](docs/ARCHITECTURE.md)
+- [Architectural decision log](docs/DECISIONS.md)
+- [Proposed Epic 01 backlog](docs/EPIC_01_BACKLOG.md)

@@ -2,7 +2,7 @@
 
 ## Current architecture — Version 1
 
-Version 1 is a single-station proof of concept with two CLI scripts and a Streamlit app. Read the [decision log](DECISIONS.md) for the boundaries between repository behavior and the experimental ideas in `docs/BLUEPRINT.md`.
+Version 1 is a single-station proof of concept with two CLI scripts and a Streamlit app. This document describes the checked-in implementation and the proposed direction. The experimental blueprint is an external, untracked reference. The [decision log](DECISIONS.md) records the project's decisions and open questions.
 
 ```text
 NOAA NDBC standard meteorological text

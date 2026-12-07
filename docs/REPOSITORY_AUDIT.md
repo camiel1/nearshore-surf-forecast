@@ -1,5 +1,7 @@
 # Read-only repository audit
 
+> **Historical context.** This audit describes the Version 1 baseline at commit `a987ffa21d14f69d80e491397870de0529eeaf2d`. The file tree, test coverage, and Git status are snapshots from that audit.
+
 The repository is a working prototype for turning offshore buoy observations into a surf-height proxy and displaying it in Streamlit. The data path is small enough to follow end to end, which makes it a good base for learning Python and time-series engineering. The biggest gaps for Bolsa Chica are a defined local forecast target, reliable observation timing, and a way to measure forecast skill. The current model repeats one smoothed value across the forecast horizon and has no site-specific inputs.
 
 I inspected the source and saved data, ran parser and forecast checks in memory, and verified the live GitHub branch. I did not launch Streamlit or run the download and sample-generation commands, which write files. No files, commits, or remote refs were changed.
