@@ -2,6 +2,7 @@ from math import isfinite
 from pathlib import Path
 
 import pandas as pd
+import pytest
 
 from src.models.baseline import make_baseline_forecast
 
@@ -9,6 +10,7 @@ from src.models.baseline import make_baseline_forecast
 SAMPLE = Path(__file__).resolve().parents[1] / "data/sample/sample_ndbc_socal.csv"
 
 
+@pytest.mark.filterwarnings("error:.*'H' is deprecated:FutureWarning")
 def test_sample_baseline_preserves_history_and_projects_a_flat_hourly_horizon():
     observations = pd.read_csv(SAMPLE)
     observations["time_utc"] = pd.to_datetime(observations["time_utc"], utc=True)

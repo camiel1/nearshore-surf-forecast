@@ -7,7 +7,7 @@
 - **Decision.** Keep the existing NDBC CLI and Streamlit app as the working baseline. Write regression tests before major refactoring. Treat the experimental blueprint as an external, untracked reference. Any future published copy requires explicit authorization and a review to remove sensitive and work-derived material that is outside that authorization.
 - **Rationale.** A tested baseline helps distinguish an intentional improvement from an accidental change. The experimental blueprint is optional background. The published project documentation must stand on its own.
 - **Assumptions.** The bundled sample gives a reproducible offline starting point. The current app's edge cases need fixes even while its main workflows are preserved.
-- **Open.** Choose an initial supported Python range and a dependency constraints strategy in Epic 01.
+- **Setup.** D08 records the supported Python series and dependency policy.
 
 ## D02. Separate responsibilities within a small Python application — Adopted
 
@@ -46,9 +46,15 @@
 
 ## D07. Propose pytest for Epic 01
 
-- **Status.** Adopted for the offline regression suite in I01-01. CI implementation belongs to I01-02.
+- **Status.** Adopted for the offline regression suite in I01-01 and used by GitHub Actions in I01-02.
 - **Decision.** Start with `pytest` as a development-only dependency. Use the same offline test command locally and in GitHub Actions.
 - **Tradeoffs.** Python's standard-library `unittest` needs no additional installation and provides discovery, setup and teardown, and `subTest` for repeated cases. Pytest adds a dependency to maintain and fixture conventions to learn. Its plain assertions, reusable fixtures, and parametrized tests make it easier to run a single parser across several source formats or the same wave calculation across depths and periods while reporting which case failed. [Python unittest documentation](https://docs.python.org/3/library/unittest.html) · [pytest fixtures](https://docs.pytest.org/en/stable/how-to/fixtures.html) · [pytest parametrization](https://docs.pytest.org/en/stable/example/parametrize.html)
 - **Assumptions.** Small local fixtures cover the initial NOAA parser and Version 1 baseline. Future numerical tests can use NumPy and pandas comparison helpers with explicit tolerances where appropriate. No pytest plugins are needed for the initial suite.
 - **Implementation.** Declare pytest in `requirements-dev.txt` and run the suite with `python -m pytest -q` from the repository root.
-- **Open.** Confirm the supported Python version and dependency policy in I01-02. The I01-01 setup command uses pandas 2.x because Version 1 still passes the uppercase hourly alias to pandas.
+
+## D08. Use Python 3.11 and bounded pip requirements
+
+- **Decision.** Support CPython 3.11.x for Version 1. Install the app from `requirements.txt` and add `requirements-dev.txt` for testing. CI uses Python 3.11 on GitHub-hosted Ubuntu and runs the same pytest command as local development after installation.
+- **Rationale.** Bounds let pip choose newer versions within the supported dependency ranges without adding a package manager. Direct pins fix the listed packages while allowing their dependencies to vary. A lockfile would record the full resolved environment and introduce a lock update process. The current setup supports repeatable installation and test execution with some variation in resolved versions. [pip repeatable installs](https://pip.pypa.io/en/stable/topics/repeatable-installs/)
+- **Compatibility.** Use `freq="h"` for both hourly date ranges and stay on pandas 2.x while Version 1 is stabilized. Qualify the broader pandas 3 changes separately. Review the Python baseline before 3.11 reaches end of support in October 2027. [pandas 3.0 release notes](https://pandas.pydata.org/docs/whatsnew/v3.0.0.html) · [CPython version lifecycle](https://devguide.python.org/versions/)
+- **Verified environment.** A clean Windows install on CPython 3.11.5 resolved pandas 2.3.3, NumPy 2.4.6, Requests 2.34.2, Matplotlib 3.11.2, Streamlit 1.68.0, and pytest 9.2.0. `python -m pip check` and the five offline regression tests passed.

@@ -80,7 +80,7 @@ def ema_forecast(df: pd.DataFrame, horizon_steps: int = 6) -> pd.DataFrame:
         last_val = float(y.ewm(span=6, adjust=False).mean().iloc[-1])
 
     future_idx = pd.date_range(last_t + pd.Timedelta(hours=1),
-                               periods=horizon_steps, freq="H", tz="UTC")
+                               periods=horizon_steps, freq="h", tz="UTC")
     fc = pd.DataFrame({
         "time_utc": future_idx,
         "surf_face_proxy_ft": [last_val] * horizon_steps,
