@@ -16,6 +16,22 @@ python scripts/make_sample_data.py
 streamlit run src/app/streamlit_app.py
 ```
 
+## Offline regression tests
+
+From the repository root, install the application and development dependencies in your virtual environment. Use pandas 2.x for Version 1 verification until the hourly frequency alias is updated in [Issue #3](https://github.com/camiel1/nearshore-surf-forecast/issues/3).
+
+```bash
+python -m pip install -r requirements.txt -r requirements-dev.txt "pandas<3"
+```
+
+Run the suite after installation. It reads local NDBC text fixtures and the bundled sample CSV and works without network access.
+
+```bash
+python -m pytest -q
+```
+
+See the [Version 1 bug reproductions](docs/REPOSITORY_AUDIT.md#version-1-bug-reproductions) for cases tracked by follow-up issues.
+
 ## Project documentation
 
 - [Project working guidelines](AGENTS.md)

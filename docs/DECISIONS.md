@@ -46,8 +46,9 @@
 
 ## D07. Propose pytest for Epic 01
 
-- **Status.** Proposed. Installation and CI implementation belong to Epic 01.
+- **Status.** Adopted for the offline regression suite in I01-01. CI implementation belongs to I01-02.
 - **Decision.** Start with `pytest` as a development-only dependency. Use the same offline test command locally and in GitHub Actions.
 - **Tradeoffs.** Python's standard-library `unittest` needs no additional installation and provides discovery, setup and teardown, and `subTest` for repeated cases. Pytest adds a dependency to maintain and fixture conventions to learn. Its plain assertions, reusable fixtures, and parametrized tests make it easier to run a single parser across several source formats or the same wave calculation across depths and periods while reporting which case failed. [Python unittest documentation](https://docs.python.org/3/library/unittest.html) · [pytest fixtures](https://docs.pytest.org/en/stable/how-to/fixtures.html) · [pytest parametrization](https://docs.pytest.org/en/stable/example/parametrize.html)
 - **Assumptions.** Small local fixtures cover the initial NOAA parser and Version 1 baseline. Future numerical tests can use NumPy and pandas comparison helpers with explicit tolerances where appropriate. No pytest plugins are needed for the initial suite.
-- **Open.** Confirm the supported Python version and how to declare the test-only dependency as part of Epic 01.
+- **Implementation.** Declare pytest in `requirements-dev.txt` and run the suite with `python -m pytest -q` from the repository root.
+- **Open.** Confirm the supported Python version and dependency policy in I01-02. The I01-01 setup command uses pandas 2.x because Version 1 still passes the uppercase hourly alias to pandas.

@@ -1,6 +1,7 @@
 # Read-only repository audit
 
 > **Historical context.** This audit describes the Version 1 baseline at commit `a987ffa21d14f69d80e491397870de0529eeaf2d`. The file tree, test coverage, and Git status are snapshots from that audit.
+> The [bug reproductions](#version-1-bug-reproductions) were added during I01-01.
 
 The repository is a working prototype for turning offshore buoy observations into a surf-height proxy and displaying it in Streamlit. The data path is small enough to follow end to end, which makes it a good base for learning Python and time-series engineering. The biggest gaps for Bolsa Chica are a defined local forecast target, reliable observation timing, and a way to measure forecast skill. The current model repeats one smoothed value across the forecast horizon and has no site-specific inputs.
 
@@ -119,6 +120,21 @@ During the audit, in-memory checks confirmed that the parser handles NOAA-style 
 - **HEAD:** `a987ffa21d14f69d80e491397870de0529eeaf2d`
 - **Working tree:** Clean, with no staged, unstaged, or untracked changes. The local virtual environment, raw snapshots, and Python caches are ignored.
 - **Synchronization:** Zero commits ahead or behind local `origin/main`. A live, read-only `git ls-remote` confirmed that GitHub’s `main` points to the same commit.
+
+## Version 1 bug reproductions
+
+These examples were recorded for follow-up tickets. For the two-row forecast cases, use `time_utc` values of 00:00 and 01:00 UTC on January 1, 2025, and use a one-hour forecast horizon.
+
+| Follow-up | Input and action | Current result |
+| --- | --- | --- |
+| [#3 · Hourly alias](https://github.com/camiel1/nearshore-surf-forecast/issues/3) | Call `make_baseline_forecast()` with the bundled sample on pandas 2.3.2. | The forecast emits a `FutureWarning` for `freq="H"`. The sample generator uses the same alias, which pandas 3.0 removed. [pandas release notes](https://pandas.pydata.org/pandas-docs/version/3.0/whatsnew/v3.0.0.html#removal-of-prior-version-deprecations) |
+| [#4 · Invalid observation time](https://github.com/camiel1/nearshore-surf-forecast/issues/4) | Pass a `#YY MM DD hh WVHT` header followed by the row `25 13 01 00 1.0` to `parse_ndbc_realtime()`. | The parser returns an empty DataFrame after dropping the invalid timestamp. |
+| [#4 · Missing columns](https://github.com/camiel1/nearshore-surf-forecast/issues/4) | Pass a frame containing only `time_utc` and `WSPD=5` to `make_baseline_forecast()`. For the dashboard case, use a sample-shaped CSV with the `WSPD` column removed. | The baseline raises `KeyError` for `surf_face_proxy_ft`. The dashboard metric lookup requires `wind_mph`, which is absent without `WSPD`. |
+| [#5 · Saved-file selection](https://github.com/camiel1/nearshore-surf-forecast/issues/5) | For Auto mode, put a valid `ndbc_46086_realtime_20250102T000000Z.csv` and a header-only `ndbc_46086_realtime_20250103T000000Z.csv` under `data/raw/` in a scratch checkout. For the station case, use valid `ndbc_46086_realtime_20250101T000000Z.csv` and `ndbc_46025_realtime_20250102T000000Z.csv` files. | Source inspection shows that `find_latest_raw()` picks the lexically last filename in both cases. It selects the header-only file in the first case and the older station 46086 file in the second. A recent snapshot name can also select old observations because the selection does not inspect observation times. |
+| [#6 · Period look-ahead](https://github.com/camiel1/nearshore-surf-forecast/issues/6) | Pass `WVHT=[1, 1]` and `DPD=[None, 12]` to `nearshore_surf_proxy()`. | The 00:00 row receives a 12 s period from 01:00. |
+| [#6 · Forecast overlaps history](https://github.com/camiel1/nearshore-surf-forecast/issues/6) | Pass `WVHT=[1, None]` and `DPD=[12, 12]` to `make_baseline_forecast()`. | The forecast row is timestamped 01:00, which is already present in history. |
+| [#6 · Height-only fallback timing](https://github.com/camiel1/nearshore-surf-forecast/issues/6) | Pass `WVHT=[1, None]` with both period columns omitted to `make_baseline_forecast()`. | The fallback uses the height from 00:00 and anchors the forecast to the 01:00 row, producing a forecast at 02:00. |
+| [#8 · Period and fallback labels](https://github.com/camiel1/nearshore-surf-forecast/issues/8) | Use a sample-shaped CSV with `DPD` empty and populated `APD` for the period label. Leave both periods empty for the chart label. | Source inspection shows that the period metric labels the average period as dominant, and the chart labels the height-only fallback as EMA. |
 
 ## 9. Recommended next development steps
 
