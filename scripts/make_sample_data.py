@@ -5,7 +5,7 @@ from datetime import datetime, timedelta, timezone
 
 out = Path("data/sample"); out.mkdir(parents=True, exist_ok=True)
 np.random.seed(7)
-hours = pd.date_range(datetime.now(timezone.utc) - timedelta(hours=47), periods=48, freq="H")
+hours = pd.date_range(datetime.now(timezone.utc) - timedelta(hours=47), periods=48, freq="h")
 base_hs_m = np.clip(np.sin(np.linspace(0, 3*np.pi, len(hours))) * 0.5 + 1.2, 0.2, None)
 noise_hs = np.random.normal(0, 0.08, len(hours))
 wvht = (base_hs_m + noise_hs).round(2)
