@@ -54,6 +54,28 @@ Work on one development ticket at a time. Finish the active ticket through revie
 4. Target `main` and use the pull request template. Link the issue and report actual verification results, including relevant checks you could not run. Use a closing keyword such as `Closes #2` only when the PR fully satisfies that issue. For partial work, reference the issue by number without a closing keyword. [GitHub issue linking](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue)
 5. Before approving a merge, the project owner reviews the outcome, verification evidence, and significant decisions. Explain what changed, why it changed, and how the checks support it. Follow the repository working guidelines for Git and scientific integrity. [Working guidelines](../AGENTS.md)
 
+## Workspace handoffs
+
+| Workspace | Responsibilities |
+| --- | --- |
+| NOAA Project Management | Plan sprints, select tickets, prepare implementation prompts, and verify completion against acceptance criteria and the Definition of Done. |
+| Codex / VS Code | Implement changes, run local tests, manage branches, and carry out approved repository changes. |
+| NOAA Code Review | Independently review pull requests before merge approval. |
+| NOAA Python Learning | Practice Python through independent exercises tied to completed tickets. |
+
+Use specialist chats only when a task needs focused expertise. Follow the existing approval requirements and Definition of Done at every handoff.
+
+End each meaningful development activity with a handoff that records all six fields.
+
+| Field | What to record |
+| --- | --- |
+| Current ticket or activity | The issue, pull request, or activity being handed off. |
+| Status | Work completed, verification results, and any blockers or approvals pending. |
+| Next workspace | Where the next action should happen. |
+| Next action | The concrete action to take there. |
+| Return condition | The outcome or decision that triggers the return. |
+| Return destination | The workspace that receives the result. |
+
 ## Sprint cadence
 
 Plan in two-week iterations. Use provisional Fibonacci estimates of **1, 2, 3, 5, 8, or 13 points** to compare effort, complexity, and uncertainty. Revisit estimates as the work becomes clearer. Use completed sprints to learn the team's velocity before using it for capacity forecasts.
